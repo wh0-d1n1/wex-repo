@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ================================================
+       ✏️  TASK 1: Change the title below to your name
+       ================================================ -->
+  <title>Oluwaseyifunmi T. Akingbasote  — Personal Blog</title>
+
+  <!-- Google Fonts — change these in TASK 8 if you want different fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ====================================================================
+       🎨  CSS VARIABLES — YOUR CUSTOMISATION PANEL
+       Change any value here and it updates the WHOLE site instantly.
+       This is the first place to edit on Day 2.
+       ==================================================================== */
+    :root {
+      /* --- Main colours --- */
+      --primary:       #2563eb;   /* buttons, links, active nav */
+      --primary-bg:    #eff6ff;   /* tag backgrounds, hover tints */
+      --accent:        #f97316;   /* highlight colour, decorative dots */
+      --accent-bg:     #fff7ed;   /* accent background tint */
+
+      /* --- Page colours --- */
+      --bg:            #f8fafc;   /* overall page background */
+      --surface:       #ffffff;   /* cards, header, panels */
+      --border:        rgba(15,23,42,0.08);
+
+      /* --- Text colours --- */
+      --ink:           #0f172a;   /* main headings and body */
+      --ink-mid:       #475569;   /* secondary text */
+      --ink-soft:      #94a3b8;   /* captions, placeholders */
+
+      /* --- Typography --- */
+      --font-heading:  'Sora', 'Segoe UI', sans-serif;
+      --font-body:     'Work Sans', 'Segoe UI', sans-serif;
+      --font-mono:     'IBM Plex Mono', 'Courier New', monospace;
+
+      /* --- Layout --- */
+      --max-width:     1040px;
+      --radius:        12px;
+      --radius-lg:     20px;
+
+      /* --- Transitions --- */
+      --ease:          0.2s ease;
+    }
+
+    /* ====================================================================
+       BASE RESET & GLOBAL STYLES
+       ==================================================================== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: var(--primary); text-decoration: none; transition: color var(--ease); }
+    a:hover { color: var(--accent); }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ====================================================================
+       HEADER — sticky navigation bar
+       ==================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow var(--ease);
+    }
+    .site-header.scrolled {
+      box-shadow: 0 4px 24px rgba(15,23,42,0.07);
+    }
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ✏️  TASK 1 continued: Your name appears here as the logo */
+    .site-logo {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .site-logo span { color: var(--primary); }
+
+    .site-nav { display: flex; align-items: center; gap: 32px; }
+    .site-nav a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-mid);
+      transition: color var(--ease);
+    }
+    .site-nav a:hover { color: var(--primary); }
+    .site-nav .nav-cta {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .site-nav .nav-cta:hover { background: var(--accent); color: #fff; }
+
+    /* Mobile hamburger button */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .menu-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: all var(--ease);
+    }
+
+    /* ====================================================================
+       HERO SECTION — the big welcome area
+       ==================================================================== */
+    .hero {
+      padding: 96px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 480px; height: 480px;
+      background: radial-gradient(circle, var(--primary-bg) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, var(--accent-bg) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ✏️  TASK 2: Change the greeting and tagline below in the HTML */
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-bg);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow::before { content: '✦'; }
+
+    .hero-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    .hero-heading .name-highlight {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-tagline {
+      font-size: clamp(16px, 2.5vw, 20px);
+      color: var(--ink-mid);
+      max-width: 560px;
+      margin-bottom: 36px;
+      line-height: 1.65;
+    }
+
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 26px;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 14px;
+      transition: all var(--ease);
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary:hover { background: var(--accent); color: #fff; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,99,235,0.25); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--ink-mid);
+      padding: 14px 26px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 14px;
+      border: 1.5px solid var(--border);
+      transition: all var(--ease);
+    }
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      margin-top: 56px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .hero-stat-num {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .hero-stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ====================================================================
+       SECTION STYLES — shared across Posts and About
+       ==================================================================== */
+    .section { padding: 80px 0; }
+    .section-alt { background: var(--surface); }
+
+    .section-header { margin-bottom: 48px; }
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(24px, 3.5vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--ink-mid);
+      margin-top: 10px;
+      max-width: 500px;
+    }
+
+    /* Fade-in animation — applied by JS when element enters view */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ====================================================================
+       POSTS SECTION — blog post cards
+       ==================================================================== */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .post-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: all var(--ease);
+      display: flex;
+      flex-direction: column;
+    }
+    .post-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(15,23,42,0.08);
+      border-color: var(--primary);
+    }
+
+    .post-card-banner {
+      height: 8px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .post-card-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+
+    .post-tag {
+      display: inline-block;
+      background: var(--primary-bg);
+      color: var(--primary);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .post-title {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      color: var(--ink);
+      transition: color var(--ease);
+    }
+    .post-card:hover .post-title { color: var(--primary); }
+
+    .post-excerpt {
+      font-size: 14px;
+      color: var(--ink-mid);
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 20px;
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+    .post-meta .post-date { font-family: var(--font-mono); }
+    .post-read-more {
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .post-read-more::after { content: '→'; transition: transform var(--ease); }
+    .post-card:hover .post-read-more::after { transform: translateX(4px); }
+
+    /* ====================================================================
+       ABOUT SECTION — the "about me" area
+       ==================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-content .about-intro {
+      font-size: 17px;
+      color: var(--ink-mid);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .about-content .about-body {
+      font-size: 15px;
+      color: var(--ink-mid);
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+
+    .skills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .skill-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink-mid);
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    /* Decorative card on the right side */
+    .about-visual {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 32px;
+      position: relative;
+    }
+    .about-visual::before {
+      content: '';
+      position: absolute;
+      top: -12px; right: -12px;
+      width: 100%; height: 100%;
+      background: var(--primary-bg);
+      border-radius: var(--radius-lg);
+      z-index: -1;
+    }
+    .about-avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 26px;
+      color: white;
+    }
+    .about-card-name {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+    .about-card-role {
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-bottom: 20px;
+    }
+    .about-fact-list { list-style: none; }
+    .about-fact-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--ink-mid);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.5;
+    }
+    .about-fact-list li:last-child { border-bottom: none; }
+    .about-fact-list li::before {
+      content: '✦';
+      color: var(--primary);
+      font-size: 10px;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* ====================================================================
+       FOOTER — bottom of the page
+       ==================================================================== */
+    .site-footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.6);
+      padding: 48px 0 32px;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .footer-brand .footer-name {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 20px;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .footer-brand p {
+      font-size: 13px;
+      line-height: 1.6;
+      max-width: 280px;
+    }
+
+    .footer-nav-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 14px;
+    }
+    .footer-nav-list { list-style: none; }
+    .footer-nav-list li { margin-bottom: 8px; }
+    .footer-nav-list a {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      transition: color var(--ease);
+    }
+    .footer-nav-list a:hover { color: #fff; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+    }
+    .footer-built-with {
+      background: rgba(255,255,255,0.06);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ====================================================================
+       MOBILE RESPONSIVENESS
+       ==================================================================== */
+    @media (max-width: 768px) {
+      .site-nav { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--border); padding: 20px 24px; gap: 16px; }
+      .site-nav.open { display: flex; }
+      .menu-toggle { display: flex; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 36px; }
+      .about-visual::before { display: none; }
+      .posts-grid { grid-template-columns: 1fr; }
+      .hero { padding: 64px 0 56px; }
+      .hero-stats { gap: 24px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER
+       What to customise:
+       - Your name in the .site-logo (appears top-left)
+       - Navigation links (Home, Blog, About, Contact)
+       ============================================================ -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+
+      <!-- ✏️ TASK 1: Replace "Your Name" with your actual name -->
+      <a href="#" class="site-logo">Oluwaseyifunmi T.<span>Akingbasote</span></a>
+
+      <!-- Navigation links -->
+      <nav class="site-nav" id="site-nav">
+        <a href="#hero">Home</a>
+        <a href="#posts">Blog</a>
+        <a href="#about">About</a>
+        <!-- ✏️ TASK 3: Change where this link points if you add a contact section -->
+        <a href="#footer" class="nav-cta">Contact</a>
+      </nav>
+
+      <!-- Mobile menu button (JS controls this) -->
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </header>
+
+
+  <!-- ============================================================
+       HERO SECTION
+       What to customise:
+       - The eyebrow label (the small badge at the top)
+       - The heading — your name in the highlighted span
+       - The tagline paragraph
+       - The stats at the bottom (or remove them)
+       ============================================================ -->
+  <section class="hero" id="hero">
+    <div class="container hero-inner">
+
+      <!-- ✏️ TASK 2: Change this label to describe yourself -->
+      <div class="hero-eyebrow">Year 12 Student &amp; First-Time Developer</div>
+
+      <!-- ✏️ TASK 2: Change "Your Name" to your actual name -->
+      <h1 class="hero-heading">
+        Hi, I'm <span class="name-highlight">Seyi.</span><br>
+        I just built my first website. 
+      </h1>
+
+      <!-- ✏️ TASK 2: Write your own tagline in one or two sentences -->
+      <p class="hero-tagline">
+        I'm a Year 12 student at Beths Grammar School. This week I stepped away from a monotonous school day and learned more about web technologies, 
+        deployed a real website, and figured out what Git actually is by watching a YouTube video and practicing with GitHub.
+        This is where I write about things I'm learning.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#posts" class="btn-primary">Read my posts ↓</a>
+        <a href="#about" class="btn-secondary">About me →</a>
+      </div>
+
+      <!-- ✏️ TASK 2: Update these numbers — or delete this whole block if you prefer -->
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">5</div>
+          <div class="hero-stat-label">Days to build this</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">1</div>
+          <div class="hero-stat-label">Live website</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">∞</div>
+          <div class="hero-stat-label">Things still to learn</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       POSTS SECTION — your blog posts
+       What to customise:
+       - Each post-tag (the category label)
+       - Each post-title
+       - Each post-excerpt (a short 2-3 sentence summary)
+       - Each post-date
+       You can add more cards, or delete down to just one.
+       ============================================================ -->
+  <section class="section" id="posts">
+    <div class="container">
+
+      <div class="section-header fade-in">
+        <div class="section-eyebrow">From the blog</div>
+        <h2 class="section-title">Latest Posts</h2>
+        <p class="section-subtitle">Thoughts on what I'm learning, one week at a time.</p>
+      </div>
+
+      <div class="posts-grid">
+
+        <!-- ✏️ TASK 4: Edit this post — or replace it entirely with your own -->
+        <article class="post-card fade-in">
+          <div class="post-card-banner"></div>
+          <div class="post-card-body">
+            <span class="post-tag">Coding</span>
+            <h3 class="post-title">What I actually learned building my first website</h3>
+            <p class="post-excerpt">
+              I thought it would be mostly about writing code. It turned out to be mostly about
+              reading error messages, asking better questions, and resisting the urge to 
+              give up when nothing worked. Here's what stuck.
+            </p>
+            <div class="post-meta">
+              <span class="post-date">July 2026</span>
+              <span class="post-read-more">Read more</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ✏️ TASK 4: Edit this post — or replace it with your own -->
+        <article class="post-card fade-in">
+          <div class="post-card-banner"></div>
+          <div class="post-card-body">
+            <span class="post-tag">Reflection</span>
+            <h3 class="post-title">Three things I didn't expect about coding</h3>
+            <p class="post-excerpt">
+              Nobody told me that most of programming is just Googling things you've
+              already Googled before. Or that saving your work in Git would feel like
+              a superpower the first time it saved me from losing an hour of effort.
+            </p>
+            <div class="post-meta">
+              <span class="post-date">July 2026</span>
+              <span class="post-read-more">Read more</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ✏️ TASK 4: This is a third post — edit, delete, or add more -->
+        <article class="post-card fade-in">
+          <div class="post-card-banner"></div>
+          <div class="post-card-body">
+            <!-- ✏️ Change this tag to whatever category fits your post -->
+            <span class="post-tag">Personal</span>
+            <h3 class="post-title">Why I chose to do work experience at a tech company</h3>
+            <p class="post-excerpt">
+              I had no idea what a CMS was six months ago. I still can't say I'm an expert.
+              But I can say I built and deployed a real website in five days — and that's
+              not nothing. Here's what made me apply in the first place.
+            </p>
+            <div class="post-meta">
+              <span class="post-date">July 2026</span>
+              <span class="post-read-more">Read more</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       ABOUT SECTION
+       What to customise:
+       - The intro paragraph
+       - The main about-me body text
+       - The skills tags at the bottom
+       - On the right card: your initials, name, role, and fun facts
+       ============================================================ -->
+  <section class="section section-alt" id="about">
+    <div class="container">
+
+      <div class="about-grid">
+
+        <!-- Left: text content -->
+        <div class="about-content fade-in">
+          <div class="section-eyebrow">About me</div>
+          <h2 class="section-title" style="margin-bottom: 20px;">A bit about who I am</h2>
+
+          <!-- ✏️ TASK 5: Write your own intro here — 2-3 sentences that sound like you -->
+          <p class="about-intro">
+            I'm Oluwaseyifunmi Treasure Akingbasote, a Year 12 student at Beths Grammar School with an interest in
+            Data Science. Although I'm not a total beginner in programming, to reach my goals of one day becoming a Data Scientist, I have a lot of work ahead of me.
+          </p>
+
+          <!-- ✏️ TASK 5: Write more about yourself here — be specific, be honest -->
+          <p class="about-body">
+            Outside of school I enjoy listening to music and I'm currently learning how to play some of my favourite songs on the piano. I also enjoy knitting and learning languages.
+            at the moment, I'm currently working on learning French. 
+            I decided to do work experience at a tech company I 
+            believe it will give me invaluable experience about how to work in a tech company in the future.
+            It has also helped me expand my knowledge about web technologies which is a skill that will greatly benefit me in my future endeavours.
+          </p>
+
+          <p class="about-body">
+            This week I learned about Git and the importance of a Version Control Software. 
+            The thing that surprised me most was that I hadn't known about this previously. 
+            I'm still figuring out how to navigate Git but with time, practice and the use of Youtube videos, I will improve
+          </p>
+
+          <!-- ✏️ TASK 5: Update these tags with your actual interests and skills -->
+          <div class="skills-row">
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">Git</span>
+            <!-- Add your own interests below — e.g. Football, Music, Art, Biology -->
+            <span class="skill-tag">[ Your Interest ]</span>
+            <span class="skill-tag">[ Your Interest ]</span>
+          </div>
+        </div>
+
+        <!-- Right: decorative info card -->
+        <div class="about-visual fade-in">
+          <!-- ✏️ TASK 5: Change "YN" to your initials -->
+          <div class="about-avatar">YN</div>
+
+          <!-- ✏️ TASK 5: Update name and role -->
+          <div class="about-card-name">Your Name</div>
+          <div class="about-card-role">Year 12 · [Your School] · First-time developer</div>
+
+          <!-- ✏️ TASK 5: Replace these facts with real facts about you -->
+          <ul class="about-fact-list">
+            <li>Built this entire site in one week</li>
+            <li>First commit: Monday. First deploy: Wednesday.</li>
+            <li>[A genuine fact about yourself — hobby, achievement, opinion]</li>
+            <li>[Another genuine fact — the more specific, the better]</li>
+            <li>Currently learning: everything, all at once</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+       id="footer" so the Contact nav link scrolls here
+       What to customise:
+       - Your name and the short description
+       - The footer navigation links (match the header)
+       - The copyright line
+       ============================================================ -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+
+      <div class="footer-inner">
+
+        <!-- Brand / about blurb -->
+        <div class="footer-brand">
+          <!-- ✏️ TASK 6: Change your name here -->
+          <div class="footer-name">Your Name</div>
+          <!-- ✏️ TASK 6: Write one sentence about yourself or this site -->
+          <p>Year 12 student. First-time developer. Learning in public, one post at a time.</p>
+        </div>
+
+        <!-- Navigation links -->
+        <div>
+          <div class="footer-nav-title">Navigate</div>
+          <ul class="footer-nav-list">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#posts">Blog</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact info -->
+        <div>
+          <div class="footer-nav-title">Contact</div>
+          <ul class="footer-nav-list">
+            <!-- ✏️ TASK 6: Add your GitHub link and any other contact info -->
+            <li><a href="https://github.com/yourusername" target="_blank">GitHub →</a></li>
+            <!-- Optional: add email or LinkedIn if you want -->
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <!-- ✏️ TASK 6: Update the year and your name -->
+        <span>&copy; 2026 Your Name. Built from scratch.</span>
+        <span class="footer-built-with">Built during The Livicode Launchpad · July 2026</span>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       JAVASCRIPT
+       Three things this does:
+       1. Adds a shadow to the header when you scroll down
+       2. Toggles the mobile navigation menu
+       3. Fades sections in as they enter the screen
+       
+       You don't need to edit this unless you want to add features.
+       ============================================================ -->
+  <script>
+
+    // 1. STICKY HEADER SHADOW — adds .scrolled class when page scrolls
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+
+    // 2. MOBILE MENU TOGGLE — opens/closes the nav on small screens
+    const menuToggle = document.getElementById('menu-toggle');
+    const siteNav = document.getElementById('site-nav');
+
+    menuToggle.addEventListener('click', () => {
+      siteNav.classList.toggle('open');
+    });
+
+    // Close the mobile menu when a nav link is clicked
+    siteNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        siteNav.classList.remove('open');
+      });
+    });
+
+
+    // 3. FADE-IN ANIMATIONS — elements with .fade-in class animate in
+    //    when they enter the visible part of the screen
+    const fadeEls = document.querySelectorAll('.fade-in');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Stagger the animation slightly for each element
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+  </script>
+
+</body>
+</html>
